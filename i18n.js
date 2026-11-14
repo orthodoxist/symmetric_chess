@@ -30,7 +30,6 @@
   };
   Object.assign(en,{'결과 공유':'Share result','이미지 생성 중…':'Creating image…','대국 결과 이미지':'Game result image','공유하기':'Share','이미지 저장':'Save image','텍스트 저장':'Save text','닫기':'Close','이미지를 생성하지 못했습니다. 다시 시도해주세요.':'Could not create the image. Please try again.','공유를 지원하지 않아 이미지를 저장했습니다. SNS에 첨부해주세요.':'Image saved because file sharing is not supported. Attach it to your social post.','공유하지 못했습니다. 이미지 저장 버튼으로 저장해주세요.':'Could not share. Use Save image instead.'});
   Object.assign(en,{'상대의 킹이 둘 이상이면 킹을 포획할 수 있으며, 마지막 남은 킹을 체크메이트하면 승리합니다.':'You may capture a king while your opponent has two or more kings. Checkmating the last king wins the game.','스테일메이트는 무승부입니다.':'Stalemate is a draw.'});
-  en['프로모션은 포획 기물과 관계없이 킹·퀸·룩·비숍·나이트를 선택할 수 있습니다.']='Promote to a king, queen, rook, bishop, or knight regardless of captured pieces.';
   let language='en';try{language=localStorage.getItem('chess-language')==='ko'?'ko':'en';}catch{}
   const t=text=>language==='en'?(en[text]??text):text;
   function message(text){if(language!=='en')return text;if(en[text])return en[text];const prefix='연결 오류: ';return text.startsWith(prefix)?t(prefix)+t(text.slice(prefix.length)):text;}
