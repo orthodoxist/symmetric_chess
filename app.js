@@ -246,7 +246,7 @@ function render(){
   const resultColor=gameMode.value==='local'?game.winner:onlineMode()?onlineSession?.color:humanColor.value;
   const outcome=resultColor===game.winner;
   const resultLabel=typeof Chess10I18n!=='undefined'&&Chess10I18n.language==='en'?colorName(resultColor)+' '+(outcome?'wins':'loses')+' by '+(victoryNames[game.winReason]||'king capture'):colorName(resultColor)+' '+(victoryNames[game.winReason]||'')+' '+(outcome?t('승리'):t('패배'));
-  document.querySelector('#status').textContent=game.winner?resultLabel+(gameMode.value==='ai'?t(' · 컴퓨터 난이도: ')+difficultyName():''):game.draw?t('무승부 · ')+t({repetition:'5회 반복',fiftyMoves:'50수 규칙',stalemate:'스테일메이트'}[game.draw]):!game.clock.started?t('시간을 선택하고 대국을 시작하세요'):game.pending?colorName(game.turn)+t(' · 프로모션 선택'):turnLabel(game);
+  document.querySelector('#status').textContent=game.winner?resultLabel+(gameMode.value==='ai'?t(' · 컴퓨터 난이도: ')+difficultyName():''):game.draw?t('무승부 · ')+t({repetition:'3회 반복',thirtyMoves:'30수 규칙',stalemate:'스테일메이트'}[game.draw]):!game.clock.started?t('시간을 선택하고 대국을 시작하세요'):game.pending?colorName(game.turn)+t(' · 프로모션 선택'):turnLabel(game);
   const positionNumber=reviewing?reviewIndex:game.history.length;
 
   if(reviewing)document.querySelector('#status').textContent=turnLabel(view);
@@ -273,7 +273,7 @@ function render(){
     for(const p of view.captured[color]){const img=pieceImage(p.type,p.color);img.alt=colorName(p.color)+' '+names[p.type];img.setAttribute('aria-hidden','false');img.title=img.alt;captured.append(img);}
   }
   const history=document.querySelector('#history');history.replaceChildren();
-  for(const entry of game.history){const li=document.createElement('li');const english=typeof Chess10I18n!=='undefined'&&Chess10I18n.language==='en';li.textContent=`${colorName(entry.color)} ${names[entry.type]} ${notation(...entry.from)} → ${notation(...entry.to)}${entry.capture?' · '+(english?'captures '+names[entry.capture]:names[entry.capture]+' 포획'):''}${entry.promotion?' · '+(english?'promotes to '+names[entry.promotion]:names[entry.promotion]+' 프로모션'):''}`;history.append(li);}
+  for(const entry of game.history){const li=document.createElement('li');const english=typeof Chess10I18n!=='undefined'&&Chess10I18n.language==='en';li.textContent=`${colorName(entry.color)} ${names[entry.type]} ${notation(...entry.from)} → ${notation(...entry.to)}${entry.capture?' · '+(english?'captures '+names[entry.capture]:names[entry.capture]+' 포획'):''}${entry.promotion?' · '+(english?'promotes to '+names[entry.promotion]:names[entry.promotion]+' 프로모션'):''}${entry.castle?' · '+t('캐슬링'):''}${entry.enPassant?' · '+t('앙파상'):''}`;history.append(li);}
   history.scrollTop=history.scrollHeight;
   if(!reviewing&&!moving&&game.pending&&!computerTurn()&&(!onlineMode()||ownOnlineTurn())){const choices=document.querySelector('#choices');choices.replaceChildren();for(const type of game.pending.choices){const b=document.createElement('button');b.append(pieceImage(type,game.pending.color));b.setAttribute('aria-label',typeof Chess10I18n!=='undefined'&&Chess10I18n.language==='en'?'Promote to '+names[type]:names[type]+'로 프로모션');b.onclick=()=>{syncClock();if(game.winner||game.draw||computerTurn()||onlineMode()&&!ownOnlineTurn())return;promotePiece(type);dialog.close();render();};choices.append(b);}if(!dialog.open)dialog.showModal();}
   if(!moving&&!aiThinking&&!aiError&&computerTurn()&&game.clock.started&&!game.winner&&!game.draw&&!game.pending)setTimeout(playComputer,120);

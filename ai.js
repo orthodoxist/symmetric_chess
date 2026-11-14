@@ -8,8 +8,8 @@ function evaluate(g,color){
  for(let r=0;r<10;r++)for(let c=0;c<10;c++){
   const p=g.board[r][c];if(!p)continue;let v=values[p.type];const center=9-Math.abs(4.5-r)-Math.abs(4.5-c);
   if(p.type==='P'){
-   const progress=Math.max(0,p.color==='white'?8-r:r-1),instant=!g.captured[p.color].some(q=>q.type!=='P');
-   v+=progress*12+progress*progress*(instant?6:2);
+   const progress=Math.max(0,p.color==='white'?8-r:r-1);
+   v+=progress*12+progress*progress*6;
    for(const dc of [-1,1]){const a=r+(p.color==='white'?-1:1),b=c+dc;if(a>=0&&a<10&&b>=0&&b<10)attacks[p.color].set(a*10+b,100);}
   }else{
    const targets=rules.pseudoMoves({...g,turn:p.color},r,c);v+=targets.length*(p.type==='N'?5:2);
@@ -56,7 +56,7 @@ async function chooseAction(game,{level='medium',budgetMs,random=Math.random,sho
     const base={from:[r,c],to},trial=rules.copyGame(s);rules.move(trial,r,c,...to,false);
     for(const promotion of trial.pending?trial.pending.choices:[null]){
      const action=promotion?{...base,promotion}:base,child=applyAction(s,action);if(!child)continue;
-     const target=s.board[to[0]][to[1]],piece=s.board[r][c];let order=evaluate(child,s.turn);
+     const piece=s.board[r][c],target=s.board[to[0]][to[1]]||(piece.type==='P'&&to[1]!==c?s.board[s.enPassant.r][to[1]]:null);let order=evaluate(child,s.turn);
      if(target)order+=values[target.type]*8-values[piece.type];if(promotion)order+=values[promotion]*8;
      if(child.winner===s.turn)order+=WIN*2;if(preferred===actionKey(action))order+=WIN*4;
      list.push({action,child,order,tactical:Boolean(target||promotion||child.winner)});

@@ -14,7 +14,7 @@
       const view={...game,turn:piece.color};
       const targets=rules.pseudoMoves(view,r,c).filter(([a,b])=>{
         const target=game.board[a][b];
-        return target&&target.color!==piece.color;
+        return target&&target.color!==piece.color||piece.type==='P'&&rules.enPassantMoves(view,r,c).some(p=>p[0]===a&&p[1]===b);
       });
       if(!targets.length)continue;
       const legal=new Set(rules.moves(view,r,c).map(p=>p.join(',')));
@@ -28,7 +28,7 @@
     const piece=game.board[entry.to[0]]?.[entry.to[1]];
     if(!piece||piece.color!==entry.color||game.turn===entry.color)return false;
     return !captureThreats(game).some(t=>{
-      const target=game.board[t.to[0]][t.to[1]];
+      const target=game.board[t.to[0]][t.to[1]]||game.board[game.enPassant.r][t.to[1]];
       return target.type==='K'||points[target.type]>=capturedValue;
     });
   }

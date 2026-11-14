@@ -1,6 +1,6 @@
 (function(root){
   const rules=typeof module!=='undefined'?require('./engine.js'):root.Chess10;
-  const PROTOCOL='symmetric-chess-v6-checkmate-promotion';
+  const PROTOCOL='symmetric-chess-v7-special-moves';
   function pack(game){
     return {...game,repetitions:[...game.repetitions],history:game.history.map(({captureBadge,valueBubbleUntil,...entry})=>entry)};
   }

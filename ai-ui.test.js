@@ -66,6 +66,21 @@ function setup(){
   assert.equal(h.element('#ranks').children[0].textContent,10);
   assert.equal(h.element('#files').children[0].textContent,'a');
   assert.equal(h.element('#board').children[0].children[0].src,first.children[0].src);
+  // New rules are usable by clicking the board and appear in move history.
+  h=setup();h.element('#game-mode').value='local';h.element('#start').onclick();h.click(8,0);h.click(5,0);
+  assert.equal(h.run('game.board[5][0].type'),'P');assert.equal(h.run('game.enPassant.passed.join(",")'),'7,6');
+  h=setup();h.element('#game-mode').value='local';
+  h.run("game.board=Array.from({length:10},()=>Array(10).fill(null));for(const c of [0,4,5,9])game.board[9][c]={type:c===0||c===9?'R':'K',color:'white',castleFile:c};game.board[0][8]={type:'K',color:'black'};game.board[0][9]={type:'K',color:'black'}");
+  h.element('#start').onclick();h.click(9,4);h.click(9,2);
+  assert.equal(h.run('game.board[9][3].type'),'R');assert.ok(h.element('#history').children[0].textContent.includes('캐슬링'));
+  h=setup();h.element('#game-mode').value='local';
+  h.run("game.board=Array.from({length:10},()=>Array(10).fill(null));game.board[9][9]={type:'K',color:'white'};game.board[0][9]={type:'K',color:'black'};game.board[1][4]={type:'P',color:'black'};game.board[3][3]={type:'P',color:'white',moved:true};game.turn='black'");
+  h.element('#start').onclick();h.click(1,4);h.click(4,4);h.click(3,3);h.click(2,4);
+  assert.equal(h.run('game.board[4][4]'),null);assert.equal(h.run('game.board[2][4].color'),'white');assert.ok(h.element('#history').children[1].textContent.includes('앙파상'));
+  h=setup();h.element('#game-mode').value='local';
+  h.run("game.board=Array.from({length:10},()=>Array(10).fill(null));game.board[9][9]={type:'K',color:'white'};game.board[0][9]={type:'K',color:'black'};game.board[1][3]={type:'P',color:'white'}");
+  h.element('#start').onclick();h.click(1,3);h.click(0,3);assert.equal(h.element('#promotion').open,true);assert.equal(h.element('#choices').children.length,5);
+  h.element('#choices').children[0].onclick();assert.equal(h.run('game.board[0][3].type'),'K');assert.equal(h.run('game.captured.white.length'),0);
   // Real animation lifecycle: input waits, restart cancels, stale completion is ignored.
   const animations=[];
   Element.prototype.getBoundingClientRect=function(){return {left:0,top:0,width:50,height:50};};
