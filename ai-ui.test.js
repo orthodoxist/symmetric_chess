@@ -27,6 +27,7 @@ function setup(){
 (async()=>{
   let h=setup();assert.ok(h.element('#board').children[80].children[0].src.startsWith('data:image/svg+xml'));assert.notEqual(h.element('#board').children[80].children[0].src,h.element('#board').children[10].children[0].src);assert.equal(h.element('#score-white').textContent,'100 / 100');assert.equal(h.element('#score-black').textContent,'100 / 100');assert.equal(h.element('#setup-screen').hidden,false);assert.equal(h.element('#match-screen').hidden,true);assert.equal(h.element('#restart').hidden,true);h.click(8,0);assert.equal(h.run('selected'),null);
   h.element('#start').onclick();assert.equal(h.element('#setup-screen').hidden,true);assert.equal(h.element('#match-screen').hidden,false);assert.equal(h.element('#restart').hidden,false);h.click(8,0);h.click(7,0);assert.equal(h.run('game.turn'),'black');
+  assert.equal(h.run('notation(9,0)'), 'a0');assert.equal(h.run('notation(0,9)'), 'j9');assert.ok(h.element('#history').children[0].textContent.includes('a1 → a2'));
   h.timers.shift()();assert.equal(h.requests.length,1);assert.equal(h.run('aiThinking'),true);
   h.click(1,0);assert.equal(h.run('selected'),null); // Human cannot play the computer's pieces.
   h.requests[0].resolve({from:[1,0],to:[2,0]});await h.flush();assert.equal(h.run('game.history.length'),2);assert.equal(h.run('game.turn'),'white');assert.equal(h.run('aiThinking'),false);
@@ -57,13 +58,13 @@ function setup(){
   h=setup();h.element('#game-mode').value='local';h.element('#start').onclick();
   const first=h.element('#board').children[0],last=h.element('#board').children[99];
   h.element('#board-flip').onclick();
-  assert.equal(h.element('#ranks').children[0].textContent,1);
+  assert.equal(h.element('#ranks').children[0].textContent,0);
   assert.equal(h.element('#files').children[0].textContent,'j');
   assert.equal(h.element('#board').children[0].children[0].src,last.children[0].src);
   h.element('#board').children[19].onclick();h.element('#board').children[29].onclick();
   assert.equal(h.run('game.board[7][0].type'),'P');assert.equal(h.run('game.history.length'),1);
   h.element('#board-flip').onclick();
-  assert.equal(h.element('#ranks').children[0].textContent,10);
+  assert.equal(h.element('#ranks').children[0].textContent,9);
   assert.equal(h.element('#files').children[0].textContent,'a');
   assert.equal(h.element('#board').children[0].children[0].src,first.children[0].src);
   // New rules are usable by clicking the board and appear in move history.

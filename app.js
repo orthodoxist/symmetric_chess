@@ -7,7 +7,7 @@ function pieceImage(type,color){
 const names=new Proxy({R:'룩',N:'나이트',B:'비숍',Q:'퀸',K:'킹',P:'폰'},{get:(object,key)=>t(object[key])});
 const colorName=c=>c==='white'?t('백'):t('흑');
 const difficultyName=()=>({easy:t('쉬움'),medium:t('보통'),hard:t('어려움')}[aiLevel.value]);
-const notation=(r,c)=>String.fromCharCode(97+c)+(10-r);
+const notation=(r,c)=>String.fromCharCode(97+c)+(9-r);
 let game=Chess10.createGame(Number(document.querySelector('#time-control').value)),selected=null;
 let sharingResult=false,boardFlipped=false;
 const squareIndex=(r,c)=>boardFlipped?99-(r*10+c):r*10+c;
@@ -99,7 +99,7 @@ function syncClock(){
   renderClocks();
 }
 for(let i=0;i<10;i++){
-  const rank=document.createElement('span');rank.textContent=10-i;document.querySelector('#ranks').append(rank);
+  const rank=document.createElement('span');rank.textContent=9-i;document.querySelector('#ranks').append(rank);
   const file=document.createElement('span');file.textContent=String.fromCharCode(97+i);document.querySelector('#files').append(file);
 }
 let highlightGame=null,lastHighlights={winning:[],losing:[]};
@@ -176,7 +176,7 @@ function render(){
   const flipButton=document.querySelector('#board-flip');
   flipButton.hidden=!game.clock.started;flipButton.textContent=t('보드 회전');flipButton.title=t('보드 회전');flipButton.setAttribute('aria-label',t('보드 회전'));flipButton.setAttribute('aria-pressed',String(boardFlipped));
   for(let i=0;i<10;i++){
-    document.querySelector('#ranks').children[i].textContent=boardFlipped?i+1:10-i;
+    document.querySelector('#ranks').children[i].textContent=boardFlipped?i:9-i;
     document.querySelector('#files').children[i].textContent=String.fromCharCode(97+(boardFlipped?9-i:i));
   }
   const shareButton=document.querySelector('#share-result');
