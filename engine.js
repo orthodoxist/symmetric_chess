@@ -145,7 +145,7 @@
       game.draw='stalemate';
     }
     else if(count>=3) game.draw='repetition';
-    else if(game.quietPlies>=60) game.draw='thirtyMoves';
+    else if(game.quietPlies>=100) game.draw='fiftyMoves';
   }
   function move(game,r,c,a,b,adjudicate=true) {
     const targetKing=game.board[a]?.[b];

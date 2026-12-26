@@ -16,15 +16,16 @@ for(let cycle=0;cycle<2;cycle++) {
   assert.equal(g.draw,cycle<1?null:'repetition');
 }
 assert.equal(move(g,8,0,7,0),false);
-g=empty();g.quietPlies=58;assert.ok(move(g,9,4,9,3));assert.equal(g.draw,null);
-assert.ok(move(g,0,4,1,4));assert.equal(g.draw,'thirtyMoves');
-g=empty();g.quietPlies=59;g.board[8][0]={type:'P',color:'white'};move(g,8,0,7,0);assert.equal(g.quietPlies,0);assert.equal(g.draw,null);
-g=empty();g.quietPlies=59;g.board[8][4]={type:'R',color:'black'};move(g,9,4,8,4);assert.equal(g.quietPlies,0);assert.equal(g.draw,null);
+g=empty();g.quietPlies=58;assert.ok(move(g,9,4,9,3));assert.ok(move(g,0,4,1,4));assert.equal(g.quietPlies,60);assert.equal(g.draw,null);
+g=empty();g.quietPlies=98;assert.ok(move(g,9,4,9,3));assert.equal(g.draw,null);
+assert.ok(move(g,0,4,1,4));assert.equal(g.draw,'fiftyMoves');
+g=empty();g.quietPlies=99;g.board[8][0]={type:'P',color:'white'};move(g,8,0,7,0);assert.equal(g.quietPlies,0);assert.equal(g.draw,null);
+g=empty();g.quietPlies=99;g.board[8][4]={type:'R',color:'black'};move(g,9,4,8,4);assert.equal(g.quietPlies,0);assert.equal(g.draw,null);
 const {positionKey}=require('./engine.js');
 g=empty();const key=positionKey(g);g.captured.white.push({type:'Q',color:'white'});assert.equal(positionKey(g),key);
 g=empty();g.board=Array.from({length:10},()=>Array(10).fill(null));g.board[0][0]={type:'P',color:'white'};assert.deepEqual(moves(g,0,0),[]);assert.equal(g.draw,null);
-g=empty();g.board[0][5]=null;g.board[1][4]={type:'R',color:'white'};g.quietPlies=59;assert.equal(move(g,1,4,0,4),false);assert.equal(g.winner,null);assert.equal(g.draw,null);
-console.log('Passed: threefold repetition, draw move lock, 60-ply boundary, pawn/capture resets, captured inventory excluded from repetition, draw precedence, victory precedence.');
+g=empty();g.board[0][5]=null;g.board[1][4]={type:'R',color:'white'};g.quietPlies=99;assert.equal(move(g,1,4,0,4),false);assert.equal(g.winner,null);assert.equal(g.draw,null);
+console.log('Passed: threefold repetition, draw move lock, 100-ply boundary, pawn/capture resets, captured inventory excluded from repetition, draw precedence, victory precedence.');
 const {startClock,tickClock}=require('./engine.js');
 for(const minutes of [15,30,45]){
   g=createGame(minutes);assert.equal(g.clock.remaining.white,minutes*60000);assert.equal(g.clock.remaining.black,minutes*60000);
@@ -122,7 +123,7 @@ g=loneKingGame();g.board[4][5]={type:'R',color:'black'};assert.ok(!unsafeKingMov
 g=loneKingGame();g.board[2][5]={type:'N',color:'black'};assert.ok(unsafeKingMoves(g).white.some(([r,c])=>r===4&&c===6));
 g=loneKingGame();g.board[3][4]={type:'P',color:'black',moved:true};assert.ok(unsafeKingMoves(g).white.some(([r,c])=>r===4&&c===5));assert.ok(!unsafeKingMoves(g).white.some(([r,c])=>r===4&&c===4));
 g=loneKingGame();g.board[0][0]=null;g.board[4][5]={type:'K',color:'black'};g.board[4][0]={type:'R',color:'black'};assert.ok(!unsafeKingMoves(g).white.some(([r,c])=>r===4&&c===5)); // Last enemy king cannot be directly captured.
-g=loneKingGame();g.board[5][0]={type:'R',color:'black'};g.quietPlies=59;assert.deepEqual(unsafeKingMoves(g).white,[]); // Draw ends game before a reply.
+g=loneKingGame();g.board[5][0]={type:'R',color:'black'};g.quietPlies=99;assert.deepEqual(unsafeKingMoves(g).white,[]); // Draw ends game before a reply.
 g=loneKingGame();g.board[5][0]={type:'R',color:'black'};g.turn='black';assert.deepEqual(unsafeKingMoves(g).white,[]);
 g.board[0][0]=null;g.board[5][5]=null;g.board[5][5]={type:'K',color:'black'};g.board[5][0]={type:'R',color:'white'};g.board[9][9]={type:'K',color:'white'};assert.ok(unsafeKingMoves(g).black.length>0);
 g.winner='black';assert.deepEqual(unsafeKingMoves(g),{white:[],black:[]});
